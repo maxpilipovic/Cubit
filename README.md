@@ -10,9 +10,8 @@ game on a random, fully destructible voxel world: "In Risk you fight over the ma
 Rubble & Rule, you fight with it."
 
 Cubit started as the engine for an Ace of Spades style shooter. That game was dropped on
-2026-12-29. Its capture-the-intel match is still under `game/` until it is removed (see
-[docs/engine-todo.md](docs/engine-todo.md), section 0). The accomplishments below
-include work done for it.
+2026-12-29 and is being removed (see [docs/engine-todo.md](docs/engine-todo.md), section
+0). The accomplishments below include work done for it, which git history keeps.
 
 ## Technical accomplishments
 
@@ -77,25 +76,14 @@ after the build. A new source file needs the projects regenerated (`premake5 vs2
 
 - **`Sandbox`** is the engine harness: a free camera over a generated map, with editing
   and timing readouts
-- **`GameApp`** and **`Server`** are the old shooter (single-player, or a match over the
-  network), until they are removed
+- **`GameApp`** is Rubble & Rule. For now it generates a 256 map (`--seed <n>` picks
+  another) and shows the whole board from above. It reads `settings.cfg` beside the
+  executable (field of view, window size, volume)
 - **`MapGen`** writes map files
 
-Playing a match on one machine:
-
-```bat
-Server.exe
-GameApp.exe --connect 127.0.0.1
-```
-
-Add `--latency <ms>` and `--loss <percent>` to simulate a bad network, and `--map <path>`
-to load another map. `GameApp` reads `settings.cfg` beside the executable (sensitivity,
-field of view, window size, volume).
-
-**Controls:** `WASD` move, `Space` jump, `Left Ctrl` crouch, mouse to look. Left click
-digs, right click places, `1`–`8` pick a colour, middle click fires. In the Sandbox, `B`
-blows a crater, `U` undoes, and `F5`/`F9` save and restore the world. In a match, `F2`
-switches team and `Tab` shows the scoreboard.
+**Sandbox controls:** `WASD` to fly, mouse to look. Left click digs, right click places,
+`1`–`8` pick a colour, `B` blows a crater, `U` undoes, and `F5`/`F9` save and restore the
+world.
 
 ## Layout
 
@@ -103,7 +91,7 @@ switches team and `Tab` shows the scoreboard.
 Cubit/      The engine, built as a DLL (public headers in Cubit/include)
 Sandbox/    The engine's test harness
 Tests/      The engine's test suite
-game/       The game: rules, app, server, map generator and its own tests
+game/       Rubble & Rule: the app, the map generator and the game's tests
 docs/       Roadmap, performance notes, audits and plans
 vendor/     GLFW, GLAD, GLM, ENet, miniaudio, doctest, stb
 ```

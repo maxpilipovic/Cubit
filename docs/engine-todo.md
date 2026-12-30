@@ -28,7 +28,7 @@ Git history keeps everything, so nothing removed here is lost.
   suites).
 
 **Remove: game**
-- [ ] Capture the intel: `CtfMode`, `CtfState`, `CtfRules`, `MatchHud`, `GameHudLayer`,
+- [x] **Done 2026-12-29.** Capture the intel: `CtfMode`, `CtfState`, `CtfRules`, `MatchHud`, `GameHudLayer`,
   `DeathAnnouncer`, `NewEvents`, `MatchModels`, `SoundCues`, `GameApp.cpp`, the `Server`
   project, `player.vox`, the battlefield maps, and their game tests.
 
@@ -45,7 +45,7 @@ Git history keeps everything, so nothing removed here is lost.
 - `SoundSynth`, the font, settings and the rest of the platform layer.
 
 **Afterwards**
-- [ ] `game/` holds an empty Rubble & Rule app that opens a window on a generated
+- [x] **Done 2026-12-29.** `game/` holds an empty Rubble & Rule app that opens a window on a generated
   256 map. This is where Phase 0 starts.
 - [ ] Bump the protocol version, so anything left over from the shooter is refused.
 
