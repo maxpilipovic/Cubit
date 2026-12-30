@@ -24,11 +24,11 @@ Git history keeps everything, so nothing removed here is lost.
 - [x] **Done 2026-12-29.** The shooter's game hook: `GameMode`, `MatchRules`, `EditRules`
   (reach and overlap).
 - [x] **Done 2026-12-29.** Shooting: `ResolveShot`, `HitboxHistory`.
-- [ ] The first-person player: `CharacterController`, `Heading`. `CursorCapture` stays
-  in the engine: it is small and tested, the Sandbox uses it, and a strategy camera may
-  want it for drag-to-rotate.
-- [ ] Their tests. The netcode, prediction and lag-compensation suites are gone (engine
-  suite 671 → 454); the character suites go with the character.
+- [x] **Done 2026-12-29.** The first-person player: `CharacterController`, `Heading`.
+  `CursorCapture` stays in the engine: it is small and tested, the Sandbox uses it, and a
+  strategy camera may want it for drag-to-rotate.
+- [x] **Done 2026-12-29.** Their tests. The engine suite went from 671 to 419 cases and
+  the game suite from 87 to 21, all passing in Debug.
 
 **Remove: game**
 - [x] **Done 2026-12-29.** Capture the intel: `CtfMode`, `CtfState`, `CtfRules`, `MatchHud`, `GameHudLayer`,
@@ -105,7 +105,7 @@ Git history keeps everything, so nothing removed here is lost.
   - a **separate state view per player**, for hidden information.
 
   Build on `Transport` and its test doubles and on the byte codecs. Bring back two ideas
-  from the old protocol (in git history before `c6efbb6`'s successor): a protocol
+  from the old protocol (`Cubit/src/Net/Protocol.cpp`, in git history before `8448563`): a protocol
   version plus map-hash check at the handshake, and splitting a large edit batch across
   messages.
 
