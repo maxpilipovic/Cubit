@@ -121,14 +121,6 @@ namespace CubitGame
             }
         }
 
-        SoundClip Gunshot(std::uint32_t seed)
-        {
-            //A bright crack over a low thump.
-            std::vector<float> samples = Burst(seed, 0.3f, 0.0005f, 0.045f, 0.6f);
-            AddTone(samples, 110.0f, 45.0f, 0.8f, 0.07f);
-            return Finish(std::move(samples), 0.95f);
-        }
-
         SoundClip Impact(std::uint32_t seed)
         {
             //Short and sharp: noise with its low end taken out.
@@ -191,67 +183,6 @@ namespace CubitGame
             return Finish(std::move(samples), 0.8f);
         }
 
-        SoundClip Footstep(std::uint32_t seed)
-        {
-            //A soft tap. The seed moves the filter a little, so four steps are
-            //four sounds.
-            Noise vary(seed + 31);
-            const float brightness = 0.12f + 0.06f * vary.Next();
-            std::vector<float> samples = Burst(seed, 0.06f, 0.001f, 0.012f, brightness);
-            return Finish(std::move(samples), 0.35f);
-        }
-
-        SoundClip HitConfirm()
-        {
-            std::vector<float> samples(Frames(0.06f), 0.0f);
-            AddTone(samples, 1800.0f, 1800.0f, 1.0f, 0.02f);
-            return Finish(std::move(samples), 0.35f);
-        }
-
-        SoundClip KillConfirm()
-        {
-            //Two rising blips.
-            std::vector<float> samples(Frames(0.16f), 0.0f);
-            AddTone(samples, 1200.0f, 1200.0f, 1.0f, 0.025f);
-            AddTone(samples, 1800.0f, 1800.0f, 1.0f, 0.025f, Frames(0.08f));
-            return Finish(std::move(samples), 0.4f);
-        }
-
-        SoundClip TeamCaptured()
-        {
-            //Three rising blips: good news.
-            std::vector<float> samples(Frames(0.3f), 0.0f);
-            AddTone(samples, 800.0f, 800.0f, 1.0f, 0.03f);
-            AddTone(samples, 1200.0f, 1200.0f, 1.0f, 0.03f, Frames(0.1f));
-            AddTone(samples, 1600.0f, 1600.0f, 1.0f, 0.04f, Frames(0.2f));
-            return Finish(std::move(samples), 0.5f);
-        }
-
-        SoundClip EnemyCaptured()
-        {
-            //Two falling tones: bad news.
-            std::vector<float> samples(Frames(0.3f), 0.0f);
-            AddTone(samples, 900.0f, 900.0f, 1.0f, 0.04f);
-            AddTone(samples, 600.0f, 600.0f, 1.0f, 0.06f, Frames(0.12f));
-            return Finish(std::move(samples), 0.5f);
-        }
-
-        SoundClip IntelTaken()
-        {
-            //Two quick pips, the same pitch, as an alarm.
-            std::vector<float> samples(Frames(0.14f), 0.0f);
-            AddTone(samples, 1000.0f, 1000.0f, 1.0f, 0.02f);
-            AddTone(samples, 1000.0f, 1000.0f, 1.0f, 0.02f, Frames(0.07f));
-            return Finish(std::move(samples), 0.45f);
-        }
-
-        SoundClip IntelReturned()
-        {
-            std::vector<float> samples(Frames(0.2f), 0.0f);
-            AddTone(samples, 700.0f, 700.0f, 1.0f, 0.06f);
-            return Finish(std::move(samples), 0.45f);
-        }
-
         SoundClip MatchStart()
         {
             //A horn: a long, slowly dying low tone.
@@ -275,18 +206,10 @@ namespace CubitGame
     {
         switch (cue)
         {
-        case Cue::Gunshot:     return "gunshot";
         case Cue::Impact:      return "impact";
         case Cue::Dig:         return "dig";
         case Cue::Place:       return "place";
         case Cue::Crumble:     return "crumble";
-        case Cue::Footstep:    return "footstep";
-        case Cue::HitConfirm:  return "hit confirm";
-        case Cue::KillConfirm: return "kill confirm";
-        case Cue::TeamCaptured:  return "team captured";
-        case Cue::EnemyCaptured: return "enemy captured";
-        case Cue::IntelTaken:    return "intel taken";
-        case Cue::IntelReturned: return "intel returned";
         case Cue::MatchStart:    return "match start";
         case Cue::MatchEnd:      return "match end";
         }
@@ -298,18 +221,10 @@ namespace CubitGame
     {
         switch (cue)
         {
-        case Cue::Gunshot:     return Gunshot(seed);
         case Cue::Impact:      return Impact(seed);
         case Cue::Dig:         return Dig(seed);
         case Cue::Place:       return Place(seed);
         case Cue::Crumble:     return Crumble(seed);
-        case Cue::Footstep:    return Footstep(seed);
-        case Cue::HitConfirm:  return HitConfirm();
-        case Cue::KillConfirm: return KillConfirm();
-        case Cue::TeamCaptured:  return TeamCaptured();
-        case Cue::EnemyCaptured: return EnemyCaptured();
-        case Cue::IntelTaken:    return IntelTaken();
-        case Cue::IntelReturned: return IntelReturned();
         case Cue::MatchStart:    return MatchStart();
         case Cue::MatchEnd:      return MatchEnd();
         }

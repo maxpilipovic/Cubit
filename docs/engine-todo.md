@@ -28,7 +28,7 @@ Git history keeps everything, so nothing removed here is lost.
   `CursorCapture` stays in the engine: it is small and tested, the Sandbox uses it, and a
   strategy camera may want it for drag-to-rotate.
 - [x] **Done 2026-12-29.** Their tests. The engine suite went from 671 to 419 cases and
-  the game suite from 87 to 21, all passing in Debug.
+  the game suite from 87 to 20 (the shooter sound cues went too), all passing in Debug and Release.
 
 **Remove: game**
 - [x] **Done 2026-12-29.** Capture the intel: `CtfMode`, `CtfState`, `CtfRules`, `MatchHud`, `GameHudLayer`,

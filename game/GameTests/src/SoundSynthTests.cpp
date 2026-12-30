@@ -54,21 +54,10 @@ TEST_CASE("The same seed makes the same sound")
     }
 }
 
-TEST_CASE("Footsteps from different seeds differ, so a walk is not one sound repeated")
+TEST_CASE("Impacts from different seeds differ, so a barrage is not one sound repeated")
 {
-    const SoundClip a = CubitGame::Synthesise(CubitGame::Cue::Footstep, 1);
-    const SoundClip b = CubitGame::Synthesise(CubitGame::Cue::Footstep, 2);
+    const SoundClip a = CubitGame::Synthesise(CubitGame::Cue::Impact, 1);
+    const SoundClip b = CubitGame::Synthesise(CubitGame::Cue::Impact, 2);
 
     CHECK(a.Samples != b.Samples);
-}
-
-TEST_CASE("A gunshot is the loudest and longest-carrying of the short sounds")
-{
-    //Not a matter of taste: the gunshot is the cue a player must pick out of
-    //everything else, so it may not come out quieter than a footstep.
-    const float gunshot = Peak(CubitGame::Synthesise(CubitGame::Cue::Gunshot, 1));
-
-    CHECK(gunshot > Peak(CubitGame::Synthesise(CubitGame::Cue::Footstep, 1)));
-    CHECK(gunshot > Peak(CubitGame::Synthesise(CubitGame::Cue::Dig, 1)));
-    CHECK(gunshot > Peak(CubitGame::Synthesise(CubitGame::Cue::HitConfirm, 1)));
 }

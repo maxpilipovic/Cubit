@@ -14,26 +14,15 @@ namespace CubitGame
 {
     enum class Cue
     {
-        Gunshot,
         Impact,
         Dig,
         Place,
         Crumble,
-        Footstep,
-        HitConfirm,
-        KillConfirm,
-        TeamCaptured,
-        EnemyCaptured,
-        IntelTaken,
-        IntelReturned,
         MatchStart,
         MatchEnd
     };
 
-    constexpr int CueCount = 14;
-
-    //How many different footsteps a walk cycles through.
-    constexpr int FootstepVariants = 4;
+    constexpr int CueCount = 6;
 
     constexpr std::uint32_t SynthRate = 48000;
 

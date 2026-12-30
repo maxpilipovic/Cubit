@@ -35,23 +35,21 @@ Cubit started as the engine for an Ace of Spades style shooter. That game was dr
 - Built-in profiler writing Chrome traces
 
 **Networking**
-- Authoritative headless server with client-side prediction and reconciliation
-- Predicted terrain edits: pillar-jumping and digging at 166.7 ms latency went from 21
-  corrections to **0**
-- Lag-compensated hitscan: **60 of 60** shots hit a strafing target at 100 ms latency and
-  5% packet loss
-- A simulated network (latency, jitter, loss) that is deterministic, so netcode is
-  tested in-process with identical results every run
-- A game-mode hook: the engine carries a game's rules and state without knowing what
-  they mean
+- A transport layer over ENet, with a loopback and a simulated network (latency, jitter,
+  loss) that is deterministic, so netcode is tested in-process with identical results
+  every run. The turn-based server will be built on it
+- Built for the shooter and now in git history: an authoritative server with
+  client-side prediction, where predicted terrain edits at 166.7 ms latency went from 21
+  corrections to **0**, and lag-compensated hitscan that landed **60 of 60** shots on a
+  strafing target at 100 ms latency and 5% packet loss
 
 **Engine foundations**
 - Fixed 60 Hz simulation with interpolated rendering
 - Layer stack and event bus with safe lifetimes
 - Crash handler with symbolised stacks and minidumps; timestamped log files
 - TrueType text, positional audio (miniaudio), settings files
-- **758 automated tests** (671 engine, 87 game) that run on every build, netcode
-  included; a failing test fails the build
+- **439 automated tests** (419 engine, 20 game) that run on every build; a failing test
+  fails the build
 
 ## What's next
 
