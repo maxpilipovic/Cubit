@@ -96,7 +96,7 @@ private:
     //itself only goes away with the LoopbackNetwork.
     std::vector<std::unique_ptr<LoopbackTransport>> m_Retired;
 
-    //Never reused, matching PlayerId's rule and for the same reason: a stale
+    //Never reused: a stale
     //message naming somebody who left must not be applied to whoever arrived
     //next. Starts past ServerPeer.
     PeerId m_NextPeer = ServerPeer + 1;

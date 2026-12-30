@@ -261,7 +261,7 @@ TEST_CASE("A same-tick batch of reliable packets arrives in send order")
 
 TEST_CASE("The canonical network's delivery schedule is pinned")
 {
-    //A reference oracle, same pattern as SkyLight and MatchState: literal
+    //A reference oracle, same pattern as SkyLight: literal
     //values observed from a real run and then pinned, not derived from the
     //implementation under test. This is the one test in the suite that can
     //tell "deterministic" from "deterministically different" - Run(1)==Run(1)

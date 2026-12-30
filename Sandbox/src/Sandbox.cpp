@@ -91,10 +91,9 @@ namespace
     constexpr int PlaceableBlockCount =
         static_cast<int>(sizeof(PlaceableBlocks) / sizeof(PlaceableBlocks[0]));
 
-    //How far the harness reaches to edit a block. The engine holds no such
-    //number any more - see MatchRules - and the harness answers to nobody's
-    //balance, so it takes the placeholder.
-    const MatchRules HarnessRules{};
+    //How far the harness reaches to edit a block, in blocks. A harness number,
+    //not a game rule.
+    constexpr float ReachDistance = 12.0f;
 
     //The debug blast's radius: 123 cells, about what a grenade would take.
     constexpr int BlastRadius = 3;
@@ -308,7 +307,7 @@ private:
             World_(),
             camera.GetPosition() - WorldOffset,
             camera.GetForwardDirection(),
-            HarnessRules.ReachDistance,
+            ReachDistance,
             true);
 
         if (!hit.Hit)

@@ -68,7 +68,7 @@ private:
     EnetTransport() = default;
 
     //Maps ENet's peer pointers to the stable ids this interface hands out.
-    //Ids are never reused, matching PlayerId's rule and for the same reason: a
+    //Ids are never reused: a
     //stale message naming somebody who left must not be applied to whoever
     //arrived next.
     struct PeerSlot

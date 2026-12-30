@@ -8,7 +8,7 @@
 
 //Identifies the other end of a connection, for the machine holding this
 //transport. A server's peer ids name its clients; a client has exactly one,
-//naming the server. Not a PlayerId: a peer exists from the moment a socket
+//naming the server. Not a player: a peer exists from the moment a socket
 //connects, before anybody has joined a match.
 using PeerId = std::uint32_t;
 constexpr PeerId InvalidPeer = 0;

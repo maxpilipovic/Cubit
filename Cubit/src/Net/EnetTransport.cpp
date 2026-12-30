@@ -28,8 +28,8 @@ namespace
     }
 
     //Two channels, matching Channel. Unreliable snapshots are also unsequenced:
-    //a snapshot that arrives after a newer one is worthless, and MatchClient
-    //discards it by tick anyway.
+    //a snapshot that arrives after a newer one is worthless, and a receiver
+    //should discard it by its own sequence number anyway.
     constexpr std::size_t ChannelCount = 2;
 
     enet_uint32 FlagsFor(Channel channel)
@@ -207,8 +207,8 @@ void EnetTransport::Disconnect(PeerId peer)
 
     //Immediate rather than graceful: this is used to refuse a handshake, and a
     //client being refused has nothing left worth flushing. It also generates no
-    //local DISCONNECT event, which is why MatchServer calls its own
-    //HandleDisconnected alongside this rather than waiting for one.
+    //local DISCONNECT event, so a server that refuses a peer should run its own
+    //disconnect handling alongside this rather than waiting for one.
     enet_peer_disconnect_now(target, 0);
 
     const auto slot = std::find_if(m_Peers.begin(), m_Peers.end(),

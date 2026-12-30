@@ -18,14 +18,17 @@ Rule only. Shooter code is removed rather than kept beside the new game (section
 Git history keeps everything, so nothing removed here is lost.
 
 **Remove: engine**
-- [ ] The real-time netcode: `MatchServer`, `MatchClient`, `MatchState`, the shooter
-  messages in `Protocol` (inputs, snapshots, fire, shot results, edit results).
-- [ ] The shooter's game hook: `GameMode`, `MatchRules`, `EditRules` (reach and overlap).
-- [ ] Shooting: `ResolveShot`, `HitboxHistory`.
-- [ ] The first-person player: `CharacterController`, `Heading`. `CursorCapture` moves
-  into the Sandbox, whose free camera still uses it.
-- [ ] Their tests (most of the netcode, prediction, lag-compensation and character
-  suites).
+- [x] **Done 2026-12-29.** The real-time netcode: `MatchServer`, `MatchClient`,
+  `MatchState`, and all of `Protocol`, including the `EditApplied` encoding. The turn
+  protocol starts fresh.
+- [x] **Done 2026-12-29.** The shooter's game hook: `GameMode`, `MatchRules`, `EditRules`
+  (reach and overlap).
+- [x] **Done 2026-12-29.** Shooting: `ResolveShot`, `HitboxHistory`.
+- [ ] The first-person player: `CharacterController`, `Heading`. `CursorCapture` stays
+  in the engine: it is small and tested, the Sandbox uses it, and a strategy camera may
+  want it for drag-to-rotate.
+- [ ] Their tests. The netcode, prediction and lag-compensation suites are gone (engine
+  suite 671 → 454); the character suites go with the character.
 
 **Remove: game**
 - [x] **Done 2026-12-29.** Capture the intel: `CtfMode`, `CtfState`, `CtfRules`, `MatchHud`, `GameHudLayer`,
@@ -34,8 +37,7 @@ Git history keeps everything, so nothing removed here is lost.
 
 **Keep**
 - `Transport`, `EnetTransport`, `LoopbackTransport`, `SimulatedTransport`, `ByteWriter`
-  and `ByteReader`, `MapHash`, and the `EditApplied` batch encoding (moved out of
-  `Protocol`). The turn server in section 4 is built on these.
+  and `ByteReader`, `MapHash`. The turn server in section 4 is built on these.
 - The whole voxel core: `World`, meshing, light, `BlockEdit`, `Support`, `VoxelRaycast`,
   `.vox` load and save, `ModelMesher`, `Mesh`, `WorldScene`.
 - `VoxelCollision` and `FindSpawn` for now (useful for putting things on the ground).
@@ -47,7 +49,8 @@ Git history keeps everything, so nothing removed here is lost.
 **Afterwards**
 - [x] **Done 2026-12-29.** `game/` holds an empty Rubble & Rule app that opens a window on a generated
   256 map. This is where Phase 0 starts.
-- [ ] Bump the protocol version, so anything left over from the shooter is refused.
+- [x] ~~Bump the protocol version.~~ Not needed: the whole shooter protocol is gone, and
+  the turn protocol will carry its own version from its first message.
 
 ## 1. Destruction (do first)
 
@@ -101,9 +104,10 @@ Git history keeps everything, so nothing removed here is lost.
   - a turn log;
   - a **separate state view per player**, for hidden information.
 
-  Reuse what is already generic: `Transport` and its test doubles, the byte codecs, the
-  `EditApplied` batch encoding, the map-diff idea and the version and map-hash
-  handshake.
+  Build on `Transport` and its test doubles and on the byte codecs. Bring back two ideas
+  from the old protocol (in git history before `c6efbb6`'s successor): a protocol
+  version plus map-hash check at the handshake, and splitting a large edit batch across
+  messages.
 
 ## 5. Online and platform (later)
 
