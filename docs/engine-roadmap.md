@@ -8,6 +8,12 @@ the order we intend to finish it in. The punch list directly below is the curren
 history of the voxel-engine arc, the multiplayer systems found after it ("Beyond the
 voxel engine"), and the networking stages, kept because the reasons in them still apply.
 
+**2026-12-29: the shooter is dropped.** Cubit is now the engine for Rubble & Rule, a
+turn-based strategy game. The current plan is [engine-todo.md](engine-todo.md), and the
+audit behind it is [rubble-and-rule-engine-audit.md](rubble-and-rule-engine-audit.md).
+The rest of this page is the history of the shooter-era engine, and its reasons still
+apply.
+
 ## Before the game — engine punch list (2026-09-14)
 
 An audit on 2026-09-14 checked the engine against `Documentation/Cubit.pdf` and against

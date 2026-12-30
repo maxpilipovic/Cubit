@@ -1,0 +1,132 @@
+# What's left to finish the engine
+
+_2026-12-29. From the [Rubble & Rule engine audit](rubble-and-rule-engine-audit.md),
+which has the evidence, measurements and reasoning behind each item._
+
+This is **engine work only**: things the engine should provide so a game can use them.
+Game rules (territories, turns, economy, AI, the map generator) are not listed here.
+Sizes: **S** is up to a few days, **M** one to three weeks.
+
+Nothing here blocks Phase 0 (camera, picking and click-to-explode on a 256 map). That
+can start today on what the engine already has.
+
+**Decided 2026-12-29: the shooter is dropped.** Cubit is now the engine for Rubble &
+Rule only. Shooter code is removed rather than kept beside the new game (section 0).
+
+## 0. Retire the shooter
+
+Git history keeps everything, so nothing removed here is lost.
+
+**Remove: engine**
+- [ ] The real-time netcode: `MatchServer`, `MatchClient`, `MatchState`, the shooter
+  messages in `Protocol` (inputs, snapshots, fire, shot results, edit results).
+- [ ] The shooter's game hook: `GameMode`, `MatchRules`, `EditRules` (reach and overlap).
+- [ ] Shooting: `ResolveShot`, `HitboxHistory`.
+- [ ] The first-person player: `CharacterController`, `Heading`. `CursorCapture` moves
+  into the Sandbox, whose free camera still uses it.
+- [ ] Their tests (most of the netcode, prediction, lag-compensation and character
+  suites).
+
+**Remove: game**
+- [ ] Capture the intel: `CtfMode`, `CtfState`, `CtfRules`, `MatchHud`, `GameHudLayer`,
+  `DeathAnnouncer`, `NewEvents`, `MatchModels`, `SoundCues`, `GameApp.cpp`, the `Server`
+  project, `player.vox`, the battlefield maps, and their game tests.
+
+**Keep**
+- `Transport`, `EnetTransport`, `LoopbackTransport`, `SimulatedTransport`, `ByteWriter`
+  and `ByteReader`, `MapHash`, and the `EditApplied` batch encoding (moved out of
+  `Protocol`). The turn server in section 4 is built on these.
+- The whole voxel core: `World`, meshing, light, `BlockEdit`, `Support`, `VoxelRaycast`,
+  `.vox` load and save, `ModelMesher`, `Mesh`, `WorldScene`.
+- `VoxelCollision` and `FindSpawn` for now (useful for putting things on the ground).
+  Delete them later if nothing uses them.
+- `TerrainGen` and `MapGen` until the game's own generator replaces them.
+- The Sandbox, with its free camera, as the engine harness.
+- `SoundSynth`, the font, settings and the rest of the platform layer.
+
+**Afterwards**
+- [ ] `game/` holds an empty Rubble & Rule app that opens a window on a generated
+  256 map. This is where Phase 0 starts.
+- [ ] Bump the protocol version, so anything left over from the shooter is refused.
+
+## 1. Destruction (do first)
+
+- [ ] **A collapse rule the game can tune (M).** Today a block counts as held up if it
+  connects down to the bottom of the map. Past 4,096 blocks, a piece is assumed held up.
+  So a bridge cut in the middle hangs in the air, and a big castle keep cut at its base
+  never falls (both measured). Needed: a span/overhang limit, a size policy that lets big
+  pieces fall, and settings the game supplies. Must stay deterministic.
+- [ ] **Stamping `.vox` prefabs into the world (M).** One call that places a model at a
+  position and rotation as one undoable edit batch. Also a shared game palette, or colour
+  remapping, because each `.vox` file brings its own palette and a world has only one.
+
+## 2. Drawing the board
+
+- [ ] **Strategy camera (S).** An orbit controller: focus point, distance, yaw, pitch that
+  follows zoom, pan, and Q/E rotate. The existing cameras are first-person and 2D.
+- [ ] **Mouse picking (S).** Screen point to world ray, feeding `VoxelRaycast`, with
+  window-to-framebuffer scaling for high-DPI screens.
+- [ ] **A hook into the world shader (M).** An overlay texture per column (territory
+  colour and borders), a fog-of-war channel and a cut height. The shader is the engine's
+  own, so a game cannot add these today. Includes `Texture2D::SetData`, so the overlay
+  can change without recreating the texture.
+- [ ] **Cutaway with capped tops (M, optional).** The quick version (hide everything
+  above a height) comes with the shader hook, but it shows the hollow inside of the
+  terrain.
+- [ ] **Particles and falling debris (M).** Instanced cubes for explosions and for
+  blocks that come loose, which simply vanish today. Visual only, kept out of the
+  simulation.
+
+## 3. UI and input
+
+- [ ] **Dear ImGui inside the engine (S-M).** A prototyping UI. It must be hosted in
+  `Cubit.dll`, because the windowing library is linked inside the DLL and the game
+  executable can't reach it.
+- [ ] **Real widgets (M, later).** Buttons, panels, lists, tooltips and modal screens,
+  with hit-testing and focus, built on `ScreenOverlay` for the shipped look (roadmap
+  B4a).
+
+## 4. Turns, saves and determinism
+
+- [ ] **Deterministic helpers (S).** Integer or fixed-point noise and math for map
+  generation and shell arcs, plus a hash over a whole `World` (today only map files are
+  hashed). Then the same seed gives the same world on every machine and compiler.
+- [ ] **World snapshot and diff format (S-M).** Save the cells that differ from the
+  generated map, with a hash. The building block for saves, replays and joining a game
+  in progress.
+- [ ] **A turn-based server and client (M).** They replace the shooter's real-time
+  netcode, which section 0 removes. Build them on `Transport`. They need:
+  - commands from players;
+  - edit batches computed and broadcast by the authority;
+  - a turn log;
+  - a **separate state view per player**, for hidden information.
+
+  Reuse what is already generic: `Transport` and its test doubles, the byte codecs, the
+  `EditApplied` batch encoding, the map-diff idea and the version and map-hash
+  handshake.
+
+## 5. Online and platform (later)
+
+- [ ] **Linux headless server (M).** Split a core library (voxels, net, logging) out of
+  the Windows DLL, which carries OpenGL, GLFW and audio. Also a POSIX executable path
+  and Linux build settings.
+- [ ] **WebSocket transport (M).** Includes TLS for `wss://`. No library for either is
+  vendored yet.
+- [ ] **Steamworks (M).** Steam Networking Sockets as another transport, plus
+  achievements and the overlay.
+- [ ] **Audio files and music (S).** Load and stream sound files, with separate
+  effects, UI and music volumes (roadmap B7a).
+
+## Closed by dropping the shooter
+
+All of these were shooter items, now closed:
+- From the roadmap: B3b (held tool), B3d (player model footprint), B7a's swimming
+  footsteps, D1a (CTF follow-ups and the hand-played match), D2 (tool slots), D3 (ammo),
+  D4 (forts that scale).
+- A5's chunked join.
+- The predicted-edit rollback risk.
+- The C4275 housekeeping item, which goes away when the `Transport` subclasses are
+  reworked.
+
+Threaded meshing, batched draws and LOD stay dropped: the whole 320 map draws in under
+3 ms.
