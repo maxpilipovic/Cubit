@@ -77,9 +77,9 @@ namespace CubitGame
     //be applied on top of the file through the very same Apply - a flag then
     //passes exactly the checks the line it overrides would.
     //
-    //Here rather than in GameApp's main, which GameTests does not compile: five
-    //near-identical lines are exactly the shape copy-paste gets wrong, and this
-    //is the only place they can be tested. Flags that are not settings
+    //In this header rather than GameApp.cpp, which GameTests does not compile: five
+    //near-identical lines are exactly the shape copy-paste gets wrong, and here
+    //they can be tested. Flags that are not settings
     //(--connect, --port, --latency, --loss, --map) stay in main, which is the
     //only thing that knows what to do with them.
     inline std::string FlagOverrides(int argc, char** argv)

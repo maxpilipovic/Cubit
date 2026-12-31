@@ -7,48 +7,6 @@
 -- move. See docs/engine-roadmap.md, item B8.
 group "Game"
 
-project "Game"
-    location "Game"
-    kind "StaticLib"
-    language "C++"
-    cppdialect "C++20"
-
-    targetdir ("../bin/" .. outputdir .. "/%{prj.name}")
-    objdir ("../bin-int/" .. outputdir .. "/%{prj.name}")
-
-    files
-    {
-        "Game/src/**.h",
-        "Game/src/**.cpp"
-    }
-
-    includedirs
-    {
-        "../Cubit/include",
-        "../vendor/GLM",
-        "Game/src"
-    }
-
-    defines
-    {
-        "CB_PLATFORM_WINDOWS"
-    }
-
-    filter "system:windows"
-        systemversion "latest"
-
-    filter "configurations:Debug"
-        defines "CB_DEBUG"
-        symbols "On"
-
-    filter "configurations:Release"
-        defines "CB_RELEASE"
-        optimize "On"
-
-    filter "configurations:Dist"
-        defines "CB_DIST"
-        optimize "On"
-
 project "GameApp"
     location "GameApp"
     kind "ConsoleApp"
@@ -71,13 +29,11 @@ project "GameApp"
     includedirs
     {
         "../Cubit/include",
-        "../vendor/GLM",
-        "Game/src"
+        "../vendor/GLM"
     }
 
     links
     {
-        "Game",
         "Cubit"
     }
 
@@ -172,7 +128,12 @@ project "GameTests"
     files
     {
         "GameTests/src/**.h",
-        "GameTests/src/**.cpp"
+        "GameTests/src/**.cpp",
+
+        -- The game code under test, compiled straight in: a test executable
+        -- cannot link another executable. Listed by name because GameApp.cpp
+        -- has a main of its own. New game .cpp files that need tests go here.
+        "GameApp/src/SoundSynth.cpp"
     }
 
     includedirs
@@ -180,12 +141,11 @@ project "GameTests"
         "../Cubit/include",
         "../vendor/GLM",
         "../vendor/doctest/doctest",
-        "Game/src"
+        "GameApp/src"
     }
 
     links
     {
-        "Game",
         "Cubit"
     }
 
