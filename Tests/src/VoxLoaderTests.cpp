@@ -580,7 +580,7 @@ TEST_CASE("A stitched file reads back with every tile in its place")
 {
     // The only case that reads a real multi-model file written by the tiling
     // path. It used to read the game's 512 battlefield and compare 16.7M cells
-    // against the generator; the engine cannot read the game's maps, and a
+    // against the generator; a
     // dozen cells placed on the seams test the seams more directly than a
     // terrain that happens to cross them.
     const std::filesystem::path path = FixturePath("stitched.vox");

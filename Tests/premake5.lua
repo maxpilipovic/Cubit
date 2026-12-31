@@ -1,6 +1,6 @@
 -- The engine's suite. It covers the engine and, because the harness has no
 -- suite of its own, the one rule the harness can be tested on without a
--- window. The game's suite is game/GameTests.
+-- window.
 group "Tests"
 
 project "Tests"

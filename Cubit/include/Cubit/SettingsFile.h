@@ -16,8 +16,7 @@
 //A player-editable settings file: `key = value` lines, with `#` comments.
 //
 //The engine reads the file and nothing more. Which keys exist, what they
-//default to and what range each is held to are the application's business;
-//see the game's GameSettings.
+//default to and what range each is held to are the application's business.
 class CB_API SettingsFile
 {
 public:

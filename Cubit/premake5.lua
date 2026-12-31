@@ -1,6 +1,5 @@
--- The engine. It knows nothing of the harness or the game: no path below
--- names Sandbox/ or game/, which is what lets the game leave for its own
--- repository without the engine noticing. See docs/engine-roadmap.md, item B8.
+-- The engine. It knows nothing of the harness or of any game: no path below
+-- names Sandbox/. Games live in their own repositories and link this project.
 group "Core"
 
 project "Cubit"

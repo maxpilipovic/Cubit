@@ -13,6 +13,12 @@ can start today on what the engine already has.
 **Decided 2026-12-29: the shooter is dropped.** Cubit is now the engine for Rubble &
 Rule only. Shooter code is removed rather than kept beside the new game (section 0).
 
+**Decided 2026-12-31: Rubble & Rule gets its own repository, which links Cubit.** This
+repository is the engine, its tests and one app, the `Sandbox`, for trying engine code. No
+game code goes here. The `game/` folder (`GameApp`, `GameTests`, `MapGen`, `GameSettings`,
+`SoundSynth`, the font) was removed; the new repository can take any of it from commit
+`899d73e`. Still to decide: how the new repository links Cubit.
+
 ## 0. Retire the shooter
 
 Git history keeps everything, so nothing removed here is lost.
@@ -42,13 +48,13 @@ Git history keeps everything, so nothing removed here is lost.
   `.vox` load and save, `ModelMesher`, `Mesh`, `WorldScene`.
 - `VoxelCollision` and `FindSpawn` for now (useful for putting things on the ground).
   Delete them later if nothing uses them.
-- `TerrainGen` and `MapGen` until the game's own generator replaces them.
+- `TerrainGen` until the game's own generator replaces them.
 - The Sandbox, with its free camera, as the engine harness.
-- `SoundSynth`, the font, settings and the rest of the platform layer.
+- Fonts, settings files, audio and the rest of the platform layer.
 
 **Afterwards**
 - [x] **Done 2026-12-29.** `game/` holds an empty Rubble & Rule app that opens a window on a generated
-  256 map. This is where Phase 0 starts.
+  256 map. (Removed 2026-12-31: the game starts in its own repository.)
 - [x] ~~Bump the protocol version.~~ Not needed: the whole shooter protocol is gone, and
   the turn protocol will carry its own version from its first message.
 

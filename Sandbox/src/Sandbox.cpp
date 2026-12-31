@@ -23,8 +23,8 @@
 //The engine's harness: a map, a free camera, and the voxel systems put through
 //their paces.
 //
-//No player, no shooting and no socket - those are a game's, and Cubit's lives
-//under game/. What is here is what the engine can be judged by on screen:
+//No player and no rules - those are a game's, and games live in their own
+//repositories. What is here is what the engine can be judged by on screen:
 //loading a map, meshing and lighting it, digging and building in it, watching
 //unsupported blocks fall, and reading what all of that costs.
 namespace
@@ -42,14 +42,10 @@ namespace
 
     //The map the harness loads, resolved against the working directory - the
     //executable's own. The harness writes it there itself the first time it
-    //runs (see EnsureMap) rather than borrowing the game's copy: the engine
-    //has to run without the game beside it, and the game's suite checks that
-    //its shipped battlefield512.vox is this exact file.
+    //runs (see EnsureMap), so nothing has to be shipped beside it.
     constexpr const char* MapPath = "assets/maps/battlefield512.vox";
 
-    //The size of that map. MapGen writes the game's copy with default
-    //TerrainConfig at this size and nothing else, so this is all it takes to
-    //reproduce it byte for byte.
+    //The size of that map. Everything else is the default TerrainConfig.
     const glm::ivec3 MapSize{ 512, 64, 512 };
 
     //Where F5 writes the edited world. Deliberately not the map that was
@@ -79,8 +75,7 @@ namespace
             std::filesystem::absolute(path).string());
     }
 
-    //Where the camera starts, over the same column the game spawns on, so a
-    //screenshot of the harness frames the same ground.
+    //Where the camera starts. Fixed, so screenshots stay comparable.
     const glm::vec3 CameraStart{ 240.5f, 26.9f, 300.5f };
 
     //Palette indices selectable with the number keys, in order. Water (7) is
@@ -611,7 +606,7 @@ private:
     //a click takes it, and that click does not also edit.
     CursorCapture m_Cursor;
 
-    //The harness's own, as the game has its own: Application opens no sound
+    //The harness's own: Application opens no sound
     //device, because tests construct applications.
     AudioEngine m_Audio;
     ClipId m_TestTone = m_Audio.Load(TestTone());
@@ -621,12 +616,6 @@ private:
 class SandboxApplication final : public Application
 {
 public:
-    //Titled apart from the game on purpose. Both windows open at the same size,
-    //on the same map, with the camera over the same column - deliberately, so a
-    //screenshot of the harness frames the ground the game spawns on. That makes
-    //the title bar the only thing on screen saying which one you are looking at,
-    //and mistaking the harness's free camera for the game reads as the player
-    //flying.
     explicit SandboxApplication(const std::string& mapPath)
         : Application(WindowProperties{ "Cubit Sandbox" })
     {

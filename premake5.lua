@@ -16,11 +16,9 @@ outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 -- paths from that script's directory.
 --
 -- The order matters only for readability: dependencies, then the engine, then
--- the two applications built on it.
+-- the harness and the tests built on it.
 include "vendor"
 include "Cubit"
 include "Sandbox"
 include "Tests"
 
--- The game, in its own directory so it can become its own repository.
-include "game"

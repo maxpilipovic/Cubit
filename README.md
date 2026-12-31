@@ -10,8 +10,11 @@ game on a random, fully destructible voxel world: "In Risk you fight over the ma
 Rubble & Rule, you fight with it."
 
 Cubit started as the engine for an Ace of Spades style shooter. That game was dropped on
-2026-12-29 and is being removed (see [docs/engine-todo.md](docs/engine-todo.md), section
-0). The accomplishments below include work done for it, which git history keeps.
+2026-12-29 and its code removed. The accomplishments below include work done for it, which
+git history keeps.
+
+This repository is the engine only. Rubble & Rule will live in its own repository and link
+Cubit.
 
 ## Technical accomplishments
 
@@ -48,8 +51,7 @@ Cubit started as the engine for an Ace of Spades style shooter. That game was dr
 - Layer stack and event bus with safe lifetimes
 - Crash handler with symbolised stacks and minidumps; timestamped log files
 - TrueType text, positional audio (miniaudio), settings files
-- **439 automated tests** (419 engine, 20 game) that run on every build; a failing test
-  fails the build
+- **419 automated tests** that run on every build; a failing test fails the build
 
 ## What's next
 
@@ -67,17 +69,13 @@ git submodule update --init --recursive
 GenerateProjects.bat
 ```
 
-Open `Cubit.slnx`, pick `Debug` or `Release` and `x64`, and build. Both test suites run
+Open `Cubit.slnx`, pick `Debug` or `Release` and `x64`, and build. The tests run
 after the build. A new source file needs the projects regenerated (`premake5 vs2026`).
 
 ## Running
 
 - **`Sandbox`** is the engine harness: a free camera over a generated map, with editing
   and timing readouts
-- **`GameApp`** is Rubble & Rule. For now it generates a 256 map (`--seed <n>` picks
-  another) and shows the whole board from above. It reads `settings.cfg` beside the
-  executable (field of view, window size, volume)
-- **`MapGen`** writes map files
 
 **Sandbox controls:** `WASD` to fly, mouse to look. Left click digs, right click places,
 `1`–`8` pick a colour, `B` blows a crater, `U` undoes, and `F5`/`F9` save and restore the
@@ -89,10 +87,9 @@ world.
 Cubit/      The engine, built as a DLL (public headers in Cubit/include)
 Sandbox/    The engine's test harness
 Tests/      The engine's test suite
-game/       Rubble & Rule: the app, the map generator and the game's tests
 docs/       Roadmap, performance notes, audits and plans
 vendor/     GLFW, GLAD, GLM, ENet, miniaudio, doctest, stb
 ```
 
-The engine knows nothing about the game, so `game/` can become its own repository with
-`git subtree split -P game`.
+The engine knows nothing about any game. The last version of the old `game/` folder is in
+commit `899d73e`.

@@ -1,6 +1,6 @@
 -- The engine's harness: the app that exercises the engine and nothing else.
--- It loads a map, flies a camera around it, edits, saves and reloads. The
--- game is a separate application; this one has no player and no match.
+-- It loads a map, flies a camera around it, edits, saves and reloads. Games
+-- live in their own repositories; this one has no player and no match.
 group "Core"
 
 project "Sandbox"
@@ -47,10 +47,8 @@ project "Sandbox"
         {
             ("{COPY} ../bin/" .. outputdir .. "/Cubit/Cubit.dll ../bin/" .. outputdir .. "/Sandbox")
 
-            --No assets are copied. The harness used to borrow the game's maps,
-            --the one path here that reached across the split; it now writes
-            --its own map on first run with the engine's TerrainGen, so nothing
-            --under game/ is needed to build or run it.
+            --No assets are copied: the harness writes its own map on first run
+            --with the engine's TerrainGen.
         }
 
     filter "configurations:Debug"
