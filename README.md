@@ -78,7 +78,7 @@ after the build. A new source file needs the projects regenerated (`premake5 vs2
   and timing readouts
 
 **Sandbox controls:** `WASD` to fly, mouse to look. Left click digs, right click places,
-`1`–`8` pick a colour, `B` blows a crater, `U` undoes, and `F5`/`F9` save and restore the
+`1`–`7` pick a colour, `B` blows a crater, `U` undoes, and `F5`/`F9` save and restore the
 world.
 
 ## Layout
